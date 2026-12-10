@@ -1,0 +1,130 @@
+:root{
+  --bg:#0a0a0c; --panel:#16161a; --text:#e8e6e3; --muted:#8f8f99;
+  --accent:#e62429; --gold:#c9a227; --line:#2a2a32; --nav-h:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  line-height:1.95;-webkit-font-smoothing:antialiased;padding-top:var(--nav-h);
+}
+a{color:inherit;text-decoration:none}
+
+/* ================= 导航 ================= */
+.site-nav{
+  position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:0 clamp(14px,3.5vw,44px);
+  background:rgba(10,10,12,.84); backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{font-size:15px;font-weight:800;letter-spacing:.14em;white-space:nowrap;flex-shrink:0}
+.brand span{color:var(--accent);margin:0 3px}
+.nav-links{display:flex;align-items:center;gap:clamp(8px,1.8vw,26px);overflow-x:auto;scrollbar-width:none;}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{position:relative;color:var(--muted);font-size:14px;padding:6px 1px;white-space:nowrap;transition:color .25s}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.active{color:var(--text)}
+.nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--accent);border-radius:2px}
+
+/* ================= 全站通用左右布局 ================= */
+.page-layout {
+  max-width: 1100px; margin: 0 auto; padding: 40px 20px 100px;
+  display: flex; gap: 60px; align-items: flex-start;
+}
+.main-content { flex: 1; min-width: 0; }
+.sidebar { width: 280px; flex-shrink: 0; position: sticky; top: 100px; }
+.sidebar-box { margin-bottom: 40px; }
+.sidebar-title { font-size: 14px; color: var(--muted); margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); letter-spacing: 1px; }
+
+/* ================= 左侧大标题与文章 ================= */
+.hero.small{ display:flex; flex-direction:column; justify-content:center; padding: 40px 0 60px; }
+.kicker{ font-size:12px; letter-spacing:.42em; color:var(--accent); font-weight:600; margin-bottom:16px; }
+.hero h1{ font-size:clamp(36px,5vw,64px); line-height:1.15; font-weight:800; letter-spacing:-.02em; }
+.hero h1 em{ font-style:normal; color:var(--accent); }
+.hero-sub{ margin-top:20px; max-width:34em; color:var(--muted); font-size:16px; line-height:1.8; }
+
+.film{ padding:50px 0; border-top:1px solid var(--line); }
+.film:first-of-type{ border-top:none; }
+.year{ font-size:13px; letter-spacing:.34em; color:var(--accent); font-weight:600; margin-bottom:10px; }
+.film h2{ font-size:28px; font-weight:700; line-height:1.35; margin-bottom:20px; color:var(--text); }
+.film p{ color:var(--muted); font-size:16px; line-height:1.9; margin-bottom: 12px; }
+.film p strong{ color:var(--gold); font-weight:600; }
+
+/* 图片占位框 */
+.visual{
+  margin-top:30px; aspect-ratio:21/9; border-radius:12px; border:1px dashed #3a3a42; overflow:hidden;
+  background:linear-gradient(135deg,rgba(230,36,41,.05),rgba(201,162,39,.02)),var(--panel);
+  display:flex; align-items:center; justify-content:center;
+}
+.visual span{ font-size:13px; letter-spacing:.2em; color:#55555f; }
+.visual img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* 引用块 */
+.pullquote{ margin:36px 0; padding:24px 30px; border-left:4px solid var(--accent); background:linear-gradient(90deg,rgba(230,36,41,.08),transparent); font-size:19px; line-height:1.8; border-radius:0 8px 8px 0; color:var(--text); }
+
+/* 翻页 */
+.pager{ display:flex; justify-content:space-between; gap:14px; margin-top:60px; padding-top:30px; border-top:1px solid var(--line); }
+.pager a{ color:var(--muted); font-size:14.5px; padding:13px 22px; border:1px solid var(--line); border-radius:10px; transition:all .25s; }
+.pager a:hover{ color:var(--text); border-color:var(--accent); }
+.pager a.next{ margin-left:auto; }
+
+/* ================= 侧边栏轮播图 ================= */
+.carousel-container { position: relative; width: 100%; height: 180px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.carousel-track { display: flex; transition: transform 0.6s ease-in-out; height: 100%; }
+.carousel-slide { min-width: 100%; position: relative; }
+.slide-bg { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.carousel-slide:nth-child(1) .slide-bg { background: radial-gradient(circle at center, #4a0f10 0%, #0a0a0c 100%); }
+.carousel-slide:nth-child(2) .slide-bg { background: radial-gradient(circle at center, #102a4a 0%, #0a0a0c 100%); }
+.carousel-slide:nth-child(3) .slide-bg { background: radial-gradient(circle at center, #4a380f 0%, #0a0a0c 100%); }
+.slide-bg h3 { font-size: 20px; color: #fff; margin-bottom: 8px; font-weight: 800; }
+.slide-bg p { color: var(--gold); font-size: 12px; }
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: #fff; border: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.carousel-btn:hover { background: var(--accent); }
+.carousel-btn.prev { left: 8px; } .carousel-btn.next { right: 8px; }
+.carousel-indicators { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
+.carousel-indicators .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; }
+.carousel-indicators .dot.active { background: var(--accent); transform: scale(1.3); }
+
+/* ================= 侧边栏榜单 ================= */
+.rank-list { list-style: none; }
+.rank-list li { margin-bottom: 12px; font-size: 13px; display: flex; align-items: center; }
+.rank-list .num { color: var(--muted); margin-right: 10px; font-family: monospace; }
+.rank-list a:hover { color: var(--accent); }
+
+/* ================= 终局之战 Tab 选项卡 ================= */
+.tabs-container { margin-top: 30px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); }
+.tab-headers { display: flex; background: #000; border-bottom: 1px solid var(--line); padding: 10px 10px 0 10px; gap: 6px; }
+.tab-btn { flex: 1; padding: 16px; border: none; color: var(--muted); background: rgba(255,255,255,0.03); font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 8px 8px 0 0; transition: all 0.3s; }
+.tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.08); }
+.tab-btn.active { color: #000; background: var(--gold); font-weight: 800; }
+.tab-contents { padding: 30px; }
+.tab-content { display: none; animation: fadeUp 0.5s ease forwards; }
+.tab-content.active { display: block; }
+.tab-content h3 { color: var(--gold); font-size: 20px; margin-bottom: 12px; border-left: 4px solid var(--accent); padding-left: 12px; line-height: 1.3; }
+.tab-content p { color: var(--text); font-size: 15px; line-height: 1.8; }
+
+/* ================= 英雄档案卡片 ================= */
+.hero-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; margin-top: 20px; }
+.hero-card { background: linear-gradient(160deg, rgba(255,255,255,0.03), transparent); border: 1px solid var(--line); border-radius: 12px; padding: 24px; transition: all 0.3s ease; position: relative; overflow: hidden; }
+.hero-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent), var(--gold)); opacity: 0; transition: opacity 0.3s; }
+.hero-card:hover { transform: translateY(-5px); border-color: rgba(230,36,41,.4); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+.hero-card:hover::before { opacity: 1; }
+.hero-avatar { width: 60px; height: 60px; border-radius: 50%; background: #2a2a32; display: flex; align-items: center; justify-content: center; color: var(--gold); font-weight: 800; font-size: 20px; margin-bottom: 16px; border: 2px solid rgba(255,255,255,0.1); }
+.hero-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+.hero-realname { font-size: 13px; color: var(--accent); margin-bottom: 12px; letter-spacing: 1px; }
+.hero-quote { font-size: 14px; color: var(--muted); line-height: 1.6; font-style: italic; }
+
+/* 动画与响应式 */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.site-footer{padding:40px 24px;text-align:center;border-top:1px solid var(--line);color:#4d4d58;font-size:13px}
+
+@media (max-width: 900px) {
+  .page-layout { flex-direction: column; gap: 40px; }
+  .sidebar { width: 100%; position: static; display: flex; gap: 20px; }
+  .sidebar-box { flex: 1; margin-bottom: 0; }
+}
+@media (max-width: 600px) {
+  .sidebar { flex-direction: column; }
+}
